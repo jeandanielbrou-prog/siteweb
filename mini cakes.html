@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini Donuts Nature - Sweet by Meli</title>
+<style>
+  :root {
+    --rose: #c2185b;
+    --rose-clair: #f8d7e3;
+    --bord: #e4a0bb;
+    --fond: #fffaf5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: var(--fond);
+    color: #333;
+    padding: 16px;
+  }
+   .retour {
+    display: inline-block;
+    background: var(--rose);
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: .95rem;
+  }
+  .retour:active { transform: scale(.95); }
+  h1 {
+    text-align: center;
+    color: var(--rose);
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    margin: 10px 0 4px;
+    letter-spacing: 2px;
+  }
+  .nb {
+    text-align: center;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-bottom: 20px;
+    font-size: .9rem;
+  }
+  .container {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .card {
+    flex: 1 1 340px;
+    background: #fff;
+    border: 2px solid var(--bord);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 4px 10px rgba(194,24,91,.1);
+  }
+  .card h2 {
+    margin: 0 0 4px;
+    color: var(--rose);
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 1.15rem;
+  }
+  .photo {
+    background: repeating-linear-gradient(45deg, var(--rose-clair), var(--rose-clair) 10px, #fdeef4 10px, #fdeef4 20px);
+    color: var(--rose);
+    height: 140px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+    font-weight: bold;
+    overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .prix { text-align: center; font-weight: bold; margin-bottom: 12px; }
+  .ligne {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 0;
+    border-bottom: 1px dotted var(--bord);
+    gap: 8px;
+  }
+  .ligne:last-of-type { border-bottom: none; }
+  .nom { font-weight: bold; }
+  .nom small { display: block; font-weight: normal; color: #777; }
+  .qte { display: flex; align-items: center; gap: 8px; }
+  .qte button {
+    width: 34px; height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: var(--rose);
+    color: #fff;
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .qte button:active { transform: scale(.9); }
+  .qte span { min-width: 22px; text-align: center; font-weight: bold; font-size: 1.1rem; }
+
+  .recap {
+    max-width: 900px;
+    margin: 18px auto 0;
+    background: #fff;
+    border: 2px solid var(--bord);
+    border-radius: 22px;
+    padding: 18px;
+  }
+  .recap h3 { margin: 0 0 8px; color: var(--rose); }
+  #detail { font-size: .95rem; line-height: 1.6; min-height: 24px; }
+  .total {
+    margin-top: 12px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: var(--rose);
+    text-align: right;
+  }
+  input[type=text] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid var(--bord);
+    border-radius: 12px;
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+  .commander {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: var(--rose);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .commander:disabled { background: #ccc; cursor: not-allowed; }
+</style>
+</head>
+<a href="index html.html" class="retour">← Retour </a>
+<body>
+
+<h1>SWEET BY MELI</h1>
+<div class="nb">NB : COMMANDE 24H À L'AVANCE</div>
+
+<div class="container">
+  
+  <div class="card">
+    <h2>mini cakes</h2>
+    <div class="photo">
+      <img src="MINI CAKES.jpeg" alt="mini cakes">
+    </div>
+    <div class="prix">Boîte de 5 Mini cakes nature = 1 000F</div>
+    <div class="ligne">
+      <div class="nom">Nombre de boîtes<small>5 mini cakes / 1 boîte</small></div>
+      <div class="qte">
+        <button type="button" onclick="changer('donuts', -1)">−</button>
+        <span id="q-donuts">0</span>
+        <button type="button" onclick="changer('donuts', 1)">+</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="card">
+    <h2>Suppléments</h2>
+    <div class="prix">500 F chacun</div>
+
+    <div class="ligne">
+      <div class="nom">Oreo<small>500 F</small></div>
+      <div class="qte">
+        <button type="button" onclick="changer('oreo', -1)">−</button>
+        <span id="q-oreo">0</span>
+        <button type="button" onclick="changer('oreo', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="ligne">
+      <div class="nom">Caramel<small>500 F</small></div>
+      <div class="qte">
+        <button type="button" onclick="changer('caramel', -1)">−</button>
+        <span id="q-caramel">0</span>
+        <button type="button" onclick="changer('caramel', 1)">+</button>
+      </div>
+    </div>
+
+    <div class="ligne">
+      <div class="nom">Vermicelle<small>500 F</small></div>
+      <div class="qte">
+        <button type="button" onclick="changer('vermicelle', -1)">−</button>
+        <span id="q-vermicelle">0</span>
+        <button type="button" onclick="changer('vermicelle', 1)">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="recap">
+  <h3>Ma commande</h3>
+  <div id="detail">Aucun article sélectionné.</div>
+  <div class="total">Total : <span id="total">0</span> F</div>
+  <input type="text" id="nom-client" placeholder="Lieu de livraison">
+  <button class="commander" id="btn-commander" onclick="commander()" disabled>Commander</button>
+</div>
+
+<script>
+  
+  const NUMERO_WHATSAPP = "2250707396701";
+
+  const produits = {
+    donuts:     { label: "Mini cakes nature (boîte de 5)", prix: 1000, qte: 0 },
+    oreo:       { label: "Supplément Oreo",       prix: 500,  qte: 0 },
+    caramel:    { label: "Supplément Caramel",    prix: 500,  qte: 0 },
+    vermicelle: { label: "Supplément Vermicelle", prix: 500,  qte: 0 }
+  };
+
+  function fmt(n) {
+    return n.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
+  }
+
+  function changer(id, delta) {
+    const p = produits[id];
+    p.qte = Math.max(0, p.qte + delta);
+    document.getElementById("q-" + id).textContent = p.qte;
+    maj();
+  }
+
+  function maj() {
+    let total = 0;
+    let lignes = [];
+    for (const id in produits) {
+      const p = produits[id];
+      if (p.qte > 0) {
+        const sous = p.qte * p.prix;
+        total += sous;
+        lignes.push(p.qte + " × " + p.label + " = " + fmt(sous) + " F");
+      }
+    }
+    document.getElementById("detail").innerHTML =
+      lignes.length ? lignes.join("<br>") : "Aucun article sélectionné.";
+    document.getElementById("total").textContent = fmt(total);
+    document.getElementById("btn-commander").disabled = total === 0;
+  }
+
+  function commander() {
+    let total = 0;
+    let msg = " *Commande Sweet by Meli* \n\n";
+    const lieudelivraison = document.getElementById("nom-client").value.trim();
+    if (lieudelivraison) msg += "Lieu de livraison : " + lieudelivraison + "\n\n";
+
+    for (const id in produits) {
+      const p = produits[id];
+      if (p.qte > 0) {
+        const sous = p.qte * p.prix;
+        total += sous;
+        msg += "• " + p.qte + " × " + p.label + " (" + fmt(p.prix) + " F) = " + fmt(sous) + " F\n";
+      }
+    }
+    msg += "\n *TOTAL : " + fmt(total) + " F*\n";
+    msg += "\n Commande à 24h à l'avance.";
+
+    window.open("https://wa.me/" + NUMERO_WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+</script>
+</body>
+</html>

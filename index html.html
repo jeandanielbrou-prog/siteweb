@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweet by Meli</title>
+  <style>
+    :root {
+      --choco: #5a3a2e;
+      --pink: #b8456f;
+      --pink-soft: #e8b4c6;
+      --cream: #fff9f1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--choco);
+      line-height: 1.5;
+    }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 130px 20px 50px;
+      overflow: hidden;
+    }
+    .hero .drip { position: absolute; top: 0; left: 0; width: 100%; height: 90px; background: var(--choco); }
+    .hero .drip::before {
+      content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 60px;
+      background:
+        radial-gradient(circle at 5% 0, var(--choco) 28px, transparent 29px),
+        radial-gradient(circle at 18% 0, var(--choco) 18px, transparent 19px),
+        radial-gradient(circle at 33% 0, var(--choco) 34px, transparent 35px),
+        radial-gradient(circle at 50% 0, var(--choco) 22px, transparent 23px),
+        radial-gradient(circle at 66% 0, var(--choco) 40px, transparent 41px),
+        radial-gradient(circle at 82% 0, var(--choco) 20px, transparent 21px),
+        radial-gradient(circle at 95% 0, var(--choco) 30px, transparent 31px);
+    }
+    .hero h1 {
+      position: relative;
+      font-family: Georgia, serif;
+      font-size: clamp(2.4rem, 9vw, 4.5rem);
+      color: var(--pink);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 3px 3px 0 var(--choco);
+      transform: rotate(-3deg);
+    }
+
+    
+    main { max-width: 1000px; margin: 0 auto; padding: 20px 18px 50px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 26px; }
+
+    .card {
+      background: #fff;
+      border: 3px solid var(--pink-soft);
+      border-radius: 28px;
+      box-shadow: 0 6px 0 var(--pink-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .25s;
+    }
+    .card:hover { transform: translateY(-6px); }
+
+    
+    
+    .photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: repeating-linear-gradient(45deg, #fdeef3, #fdeef3 12px, #fbe3ec 12px, #fbe3ec 24px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--pink);
+      font-weight: bold;
+      font-size: .95rem;
+    }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .card-body { padding: 18px 20px 22px; text-align: center; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-body h3 { text-transform: uppercase; font-size: 1.2rem; }
+    
+
+    .btn {
+      display: inline-block;
+      margin-top: auto;
+      background: var(--pink);
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1rem;
+      padding: 12px 28px;
+      border-radius: 40px;
+      border: 3px solid var(--choco);
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .2s, background .2s;
+    }
+    .btn:hover { transform: scale(1.05); background: var(--choco); }
+
+    .note {
+  text-align: center;
+  margin-top: 40px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  text-decoration: underline;
+    }
+
+   footer { text-align: center; padding: 20px; background: #3f271f; color: var(--pink-soft); font-size: .9rem; }</style>
+  </style>
+</head>
+<body>
+
+<div id="accueil" class="page active">
+  <header class="hero">
+    <div class="drip"></div>
+    <h1>Sweet by Meli</h1>
+  </header>
+    <p class="note">NB : Commande 24h à l'avance</p>
+  <main>
+    <div class="grid">
+
+      
+      <article class="card">
+        <div class="photo"><img src="donut nature.jpeg" alt="Mini donuts" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Mini Donuts</h3>
+          <h3>Nature</h3>
+          <a class="btn" href="mini dunuts nature.html">Commander</a>
+        </div>
+      </article>
+
+       <article class="card">
+        <div class="photo"><img src="D.C (2).jpeg" alt="Mini donuts chocolat" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Mini Donuts</h3>
+          <h3>Chocolat</h3>
+          <a class="btn" href="mini dunuts chocolat.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="PANCAKES.jpeg" alt="Pancakes" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Pancakes</h3>
+          <h3>Nature</h3>
+          <a class="btn" href="pancakes.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="P.C.jpeg" alt="Pancakes" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Pancakes</h3>
+          <h3>Chocolat</h3>
+          <a class="btn" href="pancakes chocolat.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="MINI CAKES.jpeg" alt="Mini cakes" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Mini Cakes</h3>
+          <h3>nature</h3>
+          <a class="btn" href="mini cakes.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="M.C.C.jpeg" alt="Mini cakes" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Mini Cakes</h3>
+          <h3>Chocolat</h3>
+          <a class="btn" href="mini cakes chocolat.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="GAUFFRES.jpeg" alt="Gaufres" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Gaufres</h3>
+          <h3>Nature</h3>
+          <a class="btn" href="Gaufres nature.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="G.C.jpeg" alt="Gaufres" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Gaufres</h3>
+          <h3>chocolat</h3>
+          <a class="btn" href="gaufres chocolat.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="CAKES.jpeg" alt="Cakes" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Cakes</h3>
+          <h3>Nature</h3>
+          <ul class="prices">
+          <a class="btn" href="Cakes nature.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="C.M.jpeg" alt="Cakes" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Cakes</h3>
+          <h3>Mabré</h3>
+          <ul class="prices">
+          <a class="btn" href="cakes mabré.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="c.n.jpeg" alt="Crepes nature" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Crepes</h3>
+          <h3>nature</h3>
+          <ul class="prices">
+          <a class="btn" href="crepe nature.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="c.c.jpeg" alt="Crepes chocolat" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Crepes</h3>
+          <h3>chocolat</h3>
+          <ul class="prices">
+          <a class="btn" href="crepes chocolat.html">Commander</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="photo"><img src="pastelle.jpeg" alt="pastelle" onerror="this.remove()"></div>
+        <div class="card-body">
+          <h3>Pastels</h3>
+          <ul class="prices">
+          <a class="btn" href="pastels.html">Commander</a>
+        </div>
+      </article>
+
+    </div>
+  </main>
+  <footer>© 2026 Sweet by Meli — Fait avec 💗</footer>
+</div>
+
